@@ -102,12 +102,19 @@ public sealed class SelfUpdate
         try
         {
             Working = "checking"; Problem = null; Raise();
-            SiteRelease best = await Read(false);
-            if (_settings().UpdatePre)
+            // the release - a new app may have none yet (only pre/ on the site: vEncode, 2026-11-30 - its check stopped at the 404)
+            SiteRelease best = null;
+            Exception releaseProblem = null;
+            try { best = await Read(false); }
+            catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound) { }
+            catch (Exception ex) { releaseProblem = ex; }
+            // the pre-release: when they're wanted - or when there's no release at all (then pre-releases are all there is)
+            if (_settings().UpdatePre || (best == null && releaseProblem == null))
             {
                 try { var pre = await Read(true); if (pre != null && (best == null || Newer(pre.Version, best.Version))) best = pre; }
                 catch { }   // no pre-release up at the moment
             }
+            if (best == null && releaseProblem != null) throw releaseProblem;
             Newest = best;
             Checked = DateTimeOffset.Now;
             if (best != null && Newer(best.Version, current) && best.Version != _settings().UpdateTold) Found?.Invoke(best);

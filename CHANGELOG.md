@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.55
+
+- Server app updates: an app with only a pre-release on the site (nothing released yet) now finds it - the check stopped when the release's latest.json wasn't there.
+
 ## 1.0.54
 
 - Backups: the program itself (app/ and the update's files) is never backed up or cleared by a restore - 1.0.51 cleared it, so the app couldn't start again.
