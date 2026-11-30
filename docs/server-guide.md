@@ -171,6 +171,14 @@ status. **Field names are a contract** - vShell's plugin and vTrace read them: a
 - **vShell's side** (each app's plugin in `S:\Projects\vShell\plugins\<App>`): address + app key in Settings › Plugins; polls `/overview`
   every 5 s while a module shows it, else 30 s; shows events marked `toVShell` as notifications, **never the ones from before it started**
   (it starts from `last`); sends the theme on every change and once the app answers.
+- **Every app's plugin has a run box keyword** (V, 2026-11-30: "this be a standard for any vsuite web app") - a word, set in its
+  Settings › Plugins card ("Run box keyword (without the !)", empty = none): vDeploy `!deploy`, vPatch `!patch`, vProxy `!proxy`, vTrace
+  `!trace`, vMediarr `!media`, vEncode `!ve`. The same shape everywhere (`RunBox.cs` in the plugin, copied from vDeploy's):
+  `!word` alone = what needs you now (problems first, tinted), then the app-wide actions (check all, upgrade all, pause …) and "Open
+  <App>"; `!word text` = its things named like the text; **Enter on a thing = its actions** (open its page, the API's actions, a shell
+  through vTerm where there's a host), "Back to the list" last; anything that changes or removes something **asks with a second Enter**
+  ("Press Enter again: …", the row tinted); the status line = a hint and the app's one-line summary; refreshed every 3 s while showing
+  (the poll wanted). An app with a search (vMediarr's TMDB) shows Seerr's poster results with buttons instead.
 - vDeploy also documents every call (`ApiDocs.Calls` -> the `/api` page and `/api/v1/openapi.json`; a test fails on a route that isn't
   listed). The others don't yet.
 
@@ -316,5 +324,5 @@ status. **Field names are a contract** - vShell's plugin and vTrace read them: a
 - [ ] Pinned third-party parts with SHA-256 and their news script; `SelfUpdate` tried on a test LXC (update, and a broken one put back).
 - [ ] Demo mode with stand-ins; tests (xunit) for the parts without pages; page checks with headless Edge.
 - [ ] build.cmd / site.ps1; CLAUDE.md, README, CHANGELOG `## 0.1.0`, TESTING.md.
-- [ ] vShell plugin (`plugins\<App>`: overview, events, theme) and a vTrace source, once the API is settled; website section with demo
+- [ ] vShell plugin (`plugins\<App>`: overview, events, theme, a run box keyword - 6) and a vTrace source, once the API is settled; website section with demo
       screenshots.
